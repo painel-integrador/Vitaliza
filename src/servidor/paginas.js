@@ -7,9 +7,15 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 export async function rotasPaginas(servidor, _) {
-  servidor.register(fastifyStatic, {
-    root: path.join(__dirname, "../../public/dist/"),
-  });
+  if (process.env.NODE_ENV === "producao") {
+    servidor.register(fastifyStatic, {
+      root: path.join(__dirname, "../../public/dist/"),
+    });
+  } else {
+    servidor.register(fastifyStatic, {
+      root: path.join(__dirname, "../../public/frontend/"),
+    });
+  }
 
   servidor.get("/", async (req, res) => {
     return res.sendFile("index.html");

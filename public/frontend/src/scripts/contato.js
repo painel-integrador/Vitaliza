@@ -6,7 +6,7 @@ async function enviarMensagem(event) {
   const dados = Object.fromEntries(formData);
   const botaoEnviar = document.getElementById("botao-enviar");
 
-  botaoEnviar.classList.add("invisivel");
+  botaoEnviar.disabled = true;
 
   try {
     const response = await fetch("/api/mensagem/mensagem", {
@@ -21,6 +21,7 @@ async function enviarMensagem(event) {
     if (!response.ok) {
       const dadosErro = await response.json();
       alert(dadosErro.erro || `Erro na requisição: ${response.status}`);
+      botaoEnviar.disabled = false;
       throw new Error(
         dadosErro.erro || `Erro na requisição: ${response.status}`,
       );
@@ -33,5 +34,6 @@ async function enviarMensagem(event) {
     }
   } catch (e) {
     console.log("Erro ao processar envio de mensagem:", e);
+    botaoEnviar.disabled = false;
   }
 }

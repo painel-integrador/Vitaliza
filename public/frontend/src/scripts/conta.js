@@ -5,12 +5,13 @@ async function criarConta(event) {
   const formData = new FormData(form);
   const dados = Object.fromEntries(formData);
 
-  document.getElementById("btn-criar").classList.add("invisivel");
+  document.getElementById("btn-criar").disabled = true;
 
   if (dados.senha !== dados.confirmar) {
     const erroConta = document.getElementById("erro-conta");
 
     erroConta.innerHTML = `<strong>Erro: </strong>As senhas não são iguais.`;
+    document.getElementById("btn-criar").disabled = false;
     return;
   }
 
@@ -18,6 +19,7 @@ async function criarConta(event) {
     const erroConta = document.getElementById("erro-conta");
 
     erroConta.innerHTML = `<strong>Erro: </strong>A senha deve ter pelo menos 6 caracteres.`;
+    document.getElementById("btn-criar").disabled = false;
     return;
   }
 
@@ -25,6 +27,7 @@ async function criarConta(event) {
     const erroConta = document.getElementById("erro-conta");
 
     erroConta.innerHTML = `<strong>Erro: </strong>A senha deve conter pelo menos uma letra maiúscula.`;
+    document.getElementById("btn-criar").disabled = false;
     return;
   }
 
@@ -32,6 +35,7 @@ async function criarConta(event) {
     const erroConta = document.getElementById("erro-conta");
 
     erroConta.innerHTML = `<strong>Erro: </strong>A senha deve conter pelo menos um número.`;
+    document.getElementById("btn-criar").disabled = false;
     return;
   }
 
@@ -51,6 +55,7 @@ async function criarConta(event) {
 
         erroConta.innerHTML = `<strong>Erro: </strong>Conta já existente,
             <a href="/conta/login" class="centro link">faça login</a>`;
+        document.getElementById("btn-criar").disabled = false;
         return;
       }
 
@@ -65,6 +70,7 @@ async function criarConta(event) {
     }
   } catch (e) {
     console.error("Erro ao processar criação de conta:", e);
+    document.getElementById("btn-criar").disabled = false;
   }
 }
 
@@ -74,9 +80,8 @@ async function login(event) {
   const form = document.getElementById("formulario");
   const formData = new FormData(form);
   const dados = Object.fromEntries(formData);
-  
-  document.getElementById("btn-criar").classList.add("invisivel");
 
+  document.getElementById("btn-criar").disabled = true;
 
   try {
     const response = await fetch("/api/auth/login/email_senha", {
@@ -93,11 +98,13 @@ async function login(event) {
       if (response.status === 401) {
         erroLogin.innerHTML = `<strong>Erro: </strong>Conta não existe ou senha inválida,
             <a href="/conta/criar-conta" class="centro link">crie sua conta</a>`;
+        document.getElementById("btn-criar").disabled = false;
         return;
       }
 
       if (response.status === 401) {
         erroLogin.innerHTML = `<strong>Erro: </strong>Email ou senha inválidos`;
+        document.getElementById("btn-criar").disabled = false;
         return;
       }
 
@@ -112,6 +119,7 @@ async function login(event) {
     }
   } catch (e) {
     console.error("Erro ao processar login:", e);
+    document.getElementById("btn-criar").disabled = false;
   }
 }
 
@@ -119,9 +127,8 @@ async function criarUsuario(event) {
   event.preventDefault();
 
   const dadosForm = new FormData(event.target);
-  
-  document.getElementById("btn-criar").classList.add("invisivel");
 
+  document.getElementById("btn-criar").disabled = true;
 
   const dados = {
     nome: dadosForm.get("nome").trim(),
@@ -142,6 +149,7 @@ async function criarUsuario(event) {
 
     if (!resposta.ok) {
       const erro = await resposta.json().catch(() => ({}));
+      document.getElementById("btn-criar").disabled = false;
       throw new Error(erro.message || `Erro ${resposta.status}`);
     }
 
@@ -151,5 +159,6 @@ async function criarUsuario(event) {
     }
   } catch (err) {
     console.error(err);
+    document.getElementById("btn-criar").disabled = false;
   }
 }

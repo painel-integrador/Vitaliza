@@ -5,13 +5,13 @@ const peso = document.getElementById("peso");
 const avatar = document.getElementById("avatar");
 const criadoEm = document.getElementById("criado-em");
 
-const nãoInformado = "Não informado";
+const naoInformado = "Não informado";
 
 const formatarData = (valor) => {
-  if (!valor) return nãoInformado;
+  if (!valor) return naoInformado;
 
   const data = new Date(valor);
-  if (isNaN(data)) return nãoInformado;
+  if (isNaN(data)) return naoInformado;
 
   return data.toLocaleDateString("pt-BR", {
     day: "2-digit",
@@ -22,15 +22,15 @@ const formatarData = (valor) => {
 
 // Preenche o HTML a partir de um objeto usuário (usado pela API e pelo mock)
 const preencherPerfil = (usuario) => {
-  nome.innerText = usuario.nome || nãoInformado;
+  nome.innerText = usuario.nome || naoInformado;
 
   avatar.src = usuario.avatar
     ? `src/assets/images/avatar/${usuario.avatar}.svg`
     : "src/assets/images/avatar/0.jpg";
 
-  idade.innerText = usuario.idade ? `${usuario.idade} anos` : nãoInformado;
-  altura.innerText = usuario.altura ? `${usuario.altura} cm` : nãoInformado;
-  peso.innerText = usuario.peso ? `${usuario.peso / 1000} kg` : nãoInformado;
+  idade.innerText = usuario.idade ? `${usuario.idade} anos` : naoInformado;
+  altura.innerText = usuario.altura ? `${usuario.altura} cm` : naoInformado;
+  peso.innerText = usuario.peso ? `${usuario.peso / 1000} kg` : naoInformado;
   criadoEm.innerText = formatarData(usuario.criado_em);
 };
 
