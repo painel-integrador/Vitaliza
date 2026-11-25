@@ -1,6 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap");
 
-/* PALETA */
+/* PALETA DE CORES */
 /* Light */
 :root[data-theme="light"] {
   /* Primary */
@@ -133,6 +133,10 @@ main {
   margin-top: 50px;
   padding-top: 40px;
   isolation: isolate;
+  /* isolation: cria uma nova camada de empilhamento
+     com isso, elementos com z-index e isolation ficam "separados" do main
+     como a flor-gradiente
+  */
 }
 
 html {
@@ -140,7 +144,8 @@ html {
   sans-serif;
 
   color: var(--primary-20);
-  font-size: clamp(18px, calc(14px + 0.4vw), 20px);
+  font-size: clamp(18px, calc(14px + 0.4vw), 20px); /* clamp: (min, normal, max),
+  valor aplicado para textos fora de tags p ou h, como links*/
   font-weight: 300;
 }
 
@@ -148,6 +153,7 @@ body {
   background-color: var(--neutral-99);
 }
 
+/* para os formularios */
 *:disabled {
   display: none !important; /* deixa invisivel botoes desabilitados */
 }
@@ -159,6 +165,7 @@ section {
   margin: 8px 0;
 }
 
+/* usado para separar as sections e footers */
 hr {
   height: 3px;
   border: 0;
@@ -167,7 +174,7 @@ hr {
   width: 80%;
 }
 
-/* TEXT */
+/* TEXTO */
 h1 {
   font-size: clamp(45px, calc(24px + 4vw), 80px);
   font-weight: 700;
@@ -192,22 +199,25 @@ h4 {
   line-height: 1.2;
 }
 
-.subtitulo {
-  font-size: clamp(24px, calc(14px + 1vw), 30px);
-  font-weight: 400;
-  line-height: 1.2;
-}
-
 h5 {
   font-size: clamp(20px, calc(14px + 0.4vw), 20px);
   font-weight: 400;
   line-height: 1.2;
 }
 
+/* subtitulo nos banners: h1 (titulo grande) + h2 com subtitulo */
+.subtitulo {
+  font-size: clamp(24px, calc(14px + 1vw), 30px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+/* Somente italico */
 .destaque-titulo {
   font-style: italic;
 }
 
+/* Italico e Negrito */
 .destaque-titulo-2 {
   font-style: italic;
   font-weight: 600;
@@ -220,13 +230,22 @@ p {
 }
 
 span {
-  display: inline-block;
+  display: inline-block; /* não força quebra de linha e ajusta conforme o tamanho da linha: centraliza
+  Ex: p + span, e o span fica do lado do p*/
 }
 
+/* mais negrito do que o padrao HTML */
 strong {
   font-weight: 600;
 }
 
+/* para deixar os textos em baixo de subtitulos com largura menor
+que da sensação de continuidade, e "afunila"
+Ex:
+Meu Grande Titulo
+ o meu grande
+  paragrafo
+ */
 .paragrafo {
   width: clamp(300px, 100%, 600px);
   margin: 10px auto;
@@ -238,16 +257,19 @@ strong {
   font-weight: 500;
 }
 
+/* o after serve para adiciona uma seta depois de todos os links
+  after é um elemento "gerado" automaticamente que nao precisa colocar no html
+ */
 .link::after {
   content: "";
-  display: inline-block;
+  display: inline-block; /* centraliza na linha e mantem proporção da seta*/
   height: clamp(18px, calc(14px + 0.4vw), 20px);
   width: clamp(18px, calc(14px + 0.4vw), 20px);
   background-image: url("../assets/icons/seta-link.svg");
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
-  transform: rotate(-45deg);
+  transform: rotate(-45deg); /* deixa a seta na diagonal, no hover fica reta */
   transition: transform 0.2s ease;
 }
 
@@ -255,6 +277,7 @@ strong {
   color: var(--secondary-40);
 }
 
+/* remove o rotate e deixa a seta um pouco para cima */
 .link:hover::after {
   transform: translateX(4px) translateY(4px);
 }
@@ -264,13 +287,21 @@ strong {
 }
 
 .branco {
-  color: var(--primary-99);
+  color: #FCFCFCFF; /* sempre mantem branco no modo claro e no modo escuro */
 }
 
+/* para erros */
 .vermelho {
   color: red;
 }
 
+/* titulo com onda do lado até o final da pagina
+ Ex:
+
+ Meu titulo ~~~~~~
+
+ conteudo ////////
+ */
 .titulo-wavy {
   display: flex;
   align-items: center;
@@ -278,6 +309,7 @@ strong {
   position: relative;
 }
 
+/* o after coloca a onda, e faz ela repetir até o fim da página */
 .titulo-wavy::after {
   content: "";
   flex: 1 1 auto;
@@ -285,7 +317,7 @@ strong {
   height: 14px;
   position: relative;
   background-color: var(--primary-20);
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='14' viewBox='-3 0 34 14'%3E%3Cpath d='M-1 7C3 0 11 0 16 7s13 7 17 0' fill='none' stroke='black' stroke-width='3'/%3E%3C/svg%3E") repeat-x;
+  mask: url("../assets/icons/ondinha.svg") repeat-x; /* repeat-x faz repetir até o final da página na horizontal */
 }
 
 img {
@@ -294,7 +326,7 @@ img {
 
 .img-proporcional {
   height: auto;
-  align-self: flex-start;
+  align-self: flex-start; /* alinha a imagem na esquerda para ela não esticar */
   width: 100%;
 }
 
@@ -304,13 +336,14 @@ img {
 .card-hor {
   background-color: var(--primary-95);
   border-radius: 28px;
-  overflow: hidden;
+  overflow: hidden; /* esconde elementos que passam do card */
   transition: 200ms ease;
   display: flex;
   flex-direction: column;
   position: relative;
 }
 
+/* Cards que funcionam como links */
 .card-pointer {
   cursor: pointer;
   box-shadow: 0 4px 0 0 color-mix(in srgb, var(--primary-90) 90%, rgb(0 0 0 / 10%) 100%);
@@ -320,6 +353,7 @@ img {
   box-shadow: 0 2px 0 0 color-mix(in srgb, var(--primary-90) 90%, rgb(0 0 0 / 10%) 100%);
 }
 
+/* layout do card, por padrao sempre tem uma imagem e uma div*/
 .card > div,
 .card-hor > div {
   padding: 24px 20px;
@@ -345,9 +379,10 @@ img {
 
 /* FAQ fechar */
 .menos {
-  transform: rotate(45deg);
+  transform: rotate(45deg); /* o + vira um x */
 }
 
+/* como um card, mas muda o fundo e não vem com img e div */
 .box {
   background-color: color-mix(in srgb, var(--primary-95) 50%, transparent);
   border-radius: 28px;
@@ -356,6 +391,7 @@ img {
   backdrop-filter: blur(2px);
 }
 
+/* na pagina de inicio, na seção docs, deixa a box com 90% de width */
 #docs {
   width: 90%;
 }
@@ -366,9 +402,9 @@ img {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  border-radius: inherit;
+  border-radius: inherit; /* deixa com a mesma borda do pai, com isso como a flor fica no canto, não vai ficar com uma borda pontuda */
   z-index: 0;
-  pointer-events: none;
+  pointer-events: none; /* a imagem não faz nada quando é clicada, passa o mouse etc. não reage */
 }
 
 .flor-gradiente {
@@ -377,9 +413,10 @@ img {
   right: -100px;
   z-index: 0;
   pointer-events: none;
-  animation: girar 20s linear infinite;
+  animation: girar 20s linear infinite; /* animação de girar */
 }
 
+/* gira 360 graus */
 @keyframes girar {
   0% {
     transform: rotate(0deg);
@@ -402,7 +439,7 @@ img {
   height: 0;
   isolation: isolate;
   z-index: -1;
-  bottom: 50vw; /* faz ele ficar no lugar onde a tag foi colocada */
+  bottom: 70vw; /* faz ele ficar no lugar onde a tag foi colocada */
 }
 
 .gradiente {
@@ -991,6 +1028,7 @@ footer .box-logo {
 footer .box-links {
   padding: 24px 20px;
   border-radius: 14px 14px 0 0;
+  padding-bottom: 100px;
 }
 
 footer .logo-modo-claro,
@@ -1002,12 +1040,14 @@ footer .logo-modo-escuro {
   display: block;
 }
 
+/* deixa aqueles icones do material 3 em baixo na box da logo */
 footer .box > .icons {
   position: absolute;
   z-index: 1;
   bottom: -10px;
 }
 
+/* degrade-cinza é aquela imagem com shapes do material 3 */
 footer .box > .degrade-cinza {
   transform: rotate(90deg) scale(1.5);
   position: absolute;
@@ -1015,9 +1055,10 @@ footer .box > .degrade-cinza {
   z-index: 0;
 }
 
-@media screen and (min-width: 700px) {
+@media screen and (min-width: 750px) {
+  /* quando tiver mais de 750 considera desktop */
   main {
-    margin-top: 100px;
+    margin-top: 100px; /* espaço do header */
   }
 
   /* HEADER */
@@ -1025,11 +1066,13 @@ footer .box > .degrade-cinza {
     padding: 0 20px;
   }
 
+  /* esconde os botoes de mobile */
   header .menu-hamburguer,
   header .menu-fechar {
     display: none;
   }
 
+  /* deixa os links na horizontal */
   header .nav .nav-links {
     display: flex;
   }
@@ -1058,7 +1101,7 @@ footer .box > .degrade-cinza {
   }
 
   footer .box-links {
-    flex: 4 1 0;
+    flex: 4 1 0; /* o box-links mede 4 vezes mais a da logo */
     min-width: 0;
   }
 
@@ -1106,6 +1149,7 @@ footer .box > .degrade-cinza {
   }
 
   /* CARD-HORizontal */
+  /* card-hor fica na horizontal, no mobile fica na vertical por responsividade */
   .card-hor {
     min-height: clamp(180px, calc(120px + 12.5vw), 300px);
     background-color: var(--primary-95);
@@ -1141,6 +1185,10 @@ footer .box > .degrade-cinza {
     cursor: pointer;
   }
 
+  /* as tags que tem -desktop, são usadas para responsividade
+  com elas, da para dividir elementos para desktop ou para mobile, por exemplo
+  deixar na horizontal no desktop, e na vertical no mobile
+   */
   /* LAYOUT */
   .flex-hor-desktop {
     display: flex;
