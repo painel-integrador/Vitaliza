@@ -25,7 +25,7 @@ const formatarData = (valor) => {
   });
 };
 
-// Preenche o HTML a partir de um objeto usuário (usado pela API e pelo mock)
+// Preenche o HTML a partir de um objeto usuário
 const preencherPerfil = (usuario) => {
   // mostra o nome ou um texto padrao
   nome.innerText = usuario.nome || naoInformado;
@@ -42,32 +42,10 @@ const preencherPerfil = (usuario) => {
   criadoEm.innerText = formatarData(usuario.criado_em);
 };
 
-// Se o último pedaço da URL for um número, é o id. Senão (vazio, "me", "usuario"...), é "me".
-const idUrl = () => {
-  // usa o numero no fim do endereco ou busca a conta atual
-  const pedacos = window.location.pathname.split("/").filter(Boolean);
-  const ultimo = pedacos[pedacos.length - 1];
-  // usa o ultimo trecho se ele for um numero
-  return /^\d+$/.test(ultimo) ? ultimo : "me";
-};
-
 const carregarDadosUsuario = async () => {
   try {
     // procura os dados da conta pelo endereco
-    let id = idUrl();
-
-    // Se for "me", busca primeiro o id do usuário logado
-    if (id === "me") {
-      // busca o id da conta conectada
-      const respId = await fetch("/api/usuario/usuario/me", { method: "GET" });
-      if (!respId.ok) {
-        throw new Error(`Erro ao buscar ID do usuário: ${respId.status}`);
-      }
-      const dadosId = await respId.json();
-      id = dadosId.usuario_id;
-    }
-
-    const response = await fetch(`/api/usuario/usuario/${id}`, {
+    const response = await fetch(`/api/usuario/usuario/me`, {
       method: "GET",
     });
     if (!response.ok) {
