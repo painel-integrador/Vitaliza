@@ -7,7 +7,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 export async function rotasPaginas(servidor, _) {
-  if (process.env.NODE_ENV === "producao") {
+  if (process.env.ENV === "producao") {
     servidor.register(fastifyStatic, {
       root: path.join(__dirname, "../../public/dist/"),
     });
