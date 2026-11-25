@@ -181,7 +181,9 @@ async function criarUsuario(event) {
     nome: dadosForm.get("nome").trim(),
     avatar: parseInt(dadosForm.get("avatar")), // 1 a 12
     idade: parseInt(dadosForm.get("idade")),
-    altura: parseInt(dadosForm.get("altura")) * 100,
+    altura: dadosForm.get("altura")
+      ? Math.round(Number(dadosForm.get("altura")) * 100)
+      : null,
     peso: parseInt(dadosForm.get("peso")) * 1000,
   };
 
