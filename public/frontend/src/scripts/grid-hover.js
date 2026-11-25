@@ -1,3 +1,4 @@
+// guarda o tamanho e as cores dos quadrados
 const tamanhoQuadrado = 20; // valor igual ao tamanho definido no CSS para o quadrado do background
 const coresQuadrados = [
   "var(--secondary-80)",
@@ -10,9 +11,12 @@ const coresQuadrados = [
   "var(--tertiary-90)",
 ];
 
+// aplica o efeito em cada area com fundo de quadrados
 document.querySelectorAll(".bg-quadrados").forEach((grid) => {
+  // guarda a posicao do ultimo quadrado para evitar repeticoes
   let ultimoQuadrado;
 
+  // cria um quadrado colorido perto do ponteiro
   // sempre que o mouse se move executa a função que cria o quadrado
   grid.addEventListener("pointermove", (event) => {
     const limite = grid.getBoundingClientRect(); // verifica onde o grid está na tela
@@ -38,11 +42,13 @@ document.querySelectorAll(".bg-quadrados").forEach((grid) => {
       return;
     }
 
+    // atualiza a posicao antes de criar o proximo quadrado
     ultimoQuadrado = quadradoAtual;
 
     // cria o elemento do quadrado, adiciona a classe e define as variáveis CSS para a posição e cor
     const quadrado = document.createElement("span");
     quadrado.className = "hover-square";
+    // informa ao estilo onde colocar o quadrado
     quadrado.style.setProperty("--square-x", `${quadradoX}px`); // o '--' siginifica variavel
     quadrado.style.setProperty("--square-y", `${quadradoY}px`);
     quadrado.style.setProperty(
