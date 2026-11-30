@@ -21,12 +21,12 @@ document.querySelectorAll(".fun").forEach((elemento) => {
         if (!elemento.classList.contains("font-2")) {
           elemento.classList.add("font-2");
           elemento.classList.remove("font-1");
+          elemento.classList.remove("font-3");
+          elemento.classList.remove("font-4");
         } else if (!elemento.classList.contains("font-3")) {
           elemento.classList.add("font-3");
-          elemento.classList.remove("font-2");
         } else if (!elemento.classList.contains("font-4")) {
           elemento.classList.add("font-4");
-          elemento.classList.remove("font-3");
         } else if (!elemento.classList.contains("font-1")) {
           elemento.classList.add("font-1");
           elemento.classList.remove("font-4");
