@@ -96,9 +96,10 @@ sup {
 }
 
 ul {
-  list-style: none; /* Remove as bolinhas da lista */
-  margin: 0;        /* Remove a margem externa padrão */
-  padding: 0;       /* Remove o preenchimento interno padrão */
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  list-style-position: inside;
 }
 
 /*
